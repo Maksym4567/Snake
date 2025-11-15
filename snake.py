@@ -17,5 +17,4 @@ class Snake :
 
     def reset(self):
         self.body = []
-        self.lenght = 1
-        
+        self.length = 1

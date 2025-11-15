@@ -20,7 +20,7 @@ def game_loop(screen,clock,snake_speed):
         while game_close:
             screen.fill(BLUE)
             draw_message(screen,"You Lost! Press C-Play Again or Q-Quit",RED,WIDTH,HEIGHT)
-            draw_score(screen,snake.lenght - 1)
+            draw_score(screen,snake.length - 1)
             pygame.display.update()
 
             for event in pygame.event.get():
@@ -63,7 +63,7 @@ def game_loop(screen,clock,snake_speed):
         screen.fill(BLUE)
         food.draw(screen)
         snake.draw(screen)
-        draw_score(screen,snake.length - 1)
+        draw_score(screen, snake.length - 1)
         pygame.display.update()
 
         if x1 == food.x and y1 == food.y:
