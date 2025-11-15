@@ -2,11 +2,14 @@ import pygame
 from settings import *
 from snake import Snake
 from food import Food
-from ui import draw_score,draw_message
+from ui import draw_score, draw_message, load_high_score, save_high_score
+
 
 def game_loop(screen,clock,snake_speed):
     game_over = False
     game_close = False
+
+    high_score = load_high_score()
 
     snake = Snake()
     food = Food()
@@ -16,9 +19,11 @@ def game_loop(screen,clock,snake_speed):
     x1_change =0
     y1_change = 0
 
+
     while not game_over:
         while game_close:
             screen.fill(BLUE)
+            save_high_score(high_score)
             draw_message(screen,"You Lost! Press C-Play Again or Q-Quit",RED,WIDTH,HEIGHT)
             draw_score(screen,snake.length - 1)
             pygame.display.update()
@@ -63,12 +68,15 @@ def game_loop(screen,clock,snake_speed):
         screen.fill(BLUE)
         food.draw(screen)
         snake.draw(screen)
-        draw_score(screen, snake.length - 1)
+        draw_score(screen, snake.length - 1, high_score)
         pygame.display.update()
 
         if x1 == food.x and y1 == food.y:
             food.relocate()
             snake.length += 1
+
+        if snake.length - 1 > high_score:
+            high_score = snake.length - 1
 
         clock.tick(snake_speed)
 
